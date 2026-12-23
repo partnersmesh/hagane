@@ -95,28 +95,96 @@ function makeLandscape(T, texture) {
   };
 }
 
-// Keep the glint on the actual metal as the camera moves.
-function lightBlade(material) {
+// Measure across the curved face once, in the model's own coordinates.
+// The blade, guard and grip share one material and one shader program.
+function lightBlade(mounts) {
+  const blade = mounts[0].children[0];
+  const material = blade.material;
+  for (const mount of mounts) {
+    const mesh = mount.children[0];
+    const p = mesh.geometry.attributes.position;
+    const depths = new Float32Array(p.count).fill(-1);
+    if (mesh === blade) {
+      // The centre seam contains both the edge and spine. Follow only the
+      // lower contour, including the upturned tip, stopping before the collar.
+      const edge = [];
+      for (let i=0; i<p.count; i++) {
+        const x=p.getX(i), z=p.getZ(i);
+        if (Math.abs(p.getY(i))<.00008 && x<.138 &&
+            (x<-.405 || z<Math.max(.002,-.016-.088*x))) edge.push([x,z]);
+      }
+      edge.sort((a,b)=>a[0]-b[0]);
+      for (let i=0; i<p.count; i++) {
+        const x=p.getX(i), z=p.getZ(i);
+        let distance=Infinity;
+        for (let j=1; j<edge.length; j++) {
+          const [a,b]=edge[j-1], dx=edge[j][0]-a, dz=edge[j][1]-b;
+          const len2=dx*dx+dz*dz;
+          if (len2<1e-12) continue;
+          const t=Math.max(0,Math.min(1,((x-a)*dx+(z-b)*dz)/len2));
+          distance=Math.min(distance,Math.hypot(x-a-t*dx,z-b-t*dz));
+        }
+        depths[i]=distance/.022;
+      }
+    }
+    mesh.geometry.setAttribute('edgeDepth',new p.constructor(depths,1));
+  }
   const sweep = { value: -1 };
   material.onBeforeCompile = shader => {
     shader.uniforms.sweep = sweep;
-    shader.vertexShader = 'varying vec3 steelPosition;\n' +
-      shader.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nsteelPosition = position;');
+    shader.vertexShader = 'attribute float edgeDepth; varying vec3 steelPosition;\n' +
+      shader.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nsteelPosition = vec3(position.x,edgeDepth,position.z);');
     shader.fragmentShader = 'uniform float sweep; varying vec3 steelPosition;\n' +
-      shader.fragmentShader.replace('#include <opaque_fragment>', `
-        float d = steelPosition.x - .52*steelPosition.z - sweep;
-        float steel = 1.-smoothstep(.13,.15,steelPosition.x);
+      shader.fragmentShader.replace('#include <normal_fragment_maps>', `
+        vec3 facet = normal;
+        #include <normal_fragment_maps>
+        // Use the actual bevels in close-ups instead of magnifying the low
+        // resolution normal map. Leave the engraved collar and hilt alone.
+        if (steelPosition.y >= 0. && steelPosition.x < .14) {
+          float polish = 1.-smoothstep(.132,.14,steelPosition.x);
+          normal = normalize(mix(normal,facet,.96*polish));
+          roughnessFactor = mix(roughnessFactor,.265,polish);
+          metalnessFactor = mix(metalnessFactor,.94,polish);
+          diffuseColor.rgb = mix(diffuseColor.rgb,vec3(.39,.425,.46),.92*polish);
+        }
+      `).replace('#include <opaque_fragment>', `
         // Keep the black wrap matte and the gilding warm under bright reflections.
         float gold = smoothstep(.055,.28,diffuseColor.r-diffuseColor.b);
         float dark = 1.-smoothstep(.015,.13,diffuseColor.r);
         outgoingLight *= mix(vec3(1.),vec3(1.12,.84,.48),gold);
         outgoingLight *= 1.-.44*dark;
-        // A long softbox reflected across the blade's bevel as it turns.
-        vec3 reflection = reflect(-normalize(vViewPosition), normal);
-        float band = dot(reflection,vec3(-.57,.82,0.)) + .38 + .94*steelPosition.x;
-        outgoingLight += steel * vec3(.79,.9,1.) * (.045 + .52*exp(-band*band*22.));
-        float flare = exp(-d*d*1150.) + 2.7*exp(-d*d*20000.);
-        outgoingLight += vec3(.88,.96,1.) * steel * flare;
+        float x = steelPosition.x;
+        float h = steelPosition.y;
+        float pixel = max(.001, fwidth(h));
+        if (h >= 0. && x < .141) {
+          vec3 reflection = reflect(-normalize(vViewPosition), normal);
+          float band = dot(reflection,vec3(-.57,.82,0.)) + .38 + 1.72*x + .34*(h-.4);
+          float gleam = exp(-band*band*31.);
+          float stripe = exp(-band*band*480.);
+          vec3 silver = vec3(.78,.89,1.);
+          vec3 metal = outgoingLight * vec3(.56,.61,.68);
+          metal += silver * (.036 + .18*gleam + .39*stripe);
+          float sunset = band - .54;
+          metal += vec3(.24,.13,.074)*exp(-sunset*sunset*105.);
+
+          // A cloudy hamon with finer ripples. Antialias the thin details
+          // on the overview and reveal the polished grain at close range.
+          float u = (x + .413)*138. + steelPosition.z*19.;
+          float wave = .235 + .048*sin(u + .85*sin(1.63*u))
+                     + .021*sin(2.81*u+.61) + .008*sin(6.7*u+sin(4.3*u));
+          float line = h - wave;
+          float frost = 1.-smoothstep(-.032-pixel,.032+pixel,line);
+          float mist = exp(-abs(line)*19.);
+          float crest = 1.-smoothstep(.002,.012+pixel,abs(line));
+          float edge = 1.-smoothstep(.012,.026+1.6*pixel,h);
+          float grain = sin(h*297.+.65*sin(1.3*u)) + .55*sin(528.*h+.4*u);
+          metal *= 1. + .032*grain*(1.-smoothstep(.003,.019,pixel));
+          metal += silver * ((.16+.23*gleam)*frost + .075*mist
+                   + .38*crest/(1.+55.*pixel) + edge*(.65+.9*gleam)/(1.+22.*pixel));
+          float d = x - .52*steelPosition.z - sweep;
+          metal += silver * (exp(-d*d*1150.) + 2.7*exp(-d*d*20000.));
+          outgoingLight = mix(metal,outgoingLight,smoothstep(.132,.14,x));
+        }
         #include <opaque_fragment>
       `);
   };
@@ -202,7 +270,7 @@ async function createSwordRenderer({canvas,model,picture,points}) {
   const edge = new T.DirectionalLight(0xb9d7ff,2.4);
   edge.position.set(-2,3,-2);
   const landscape = makeLandscape(T,ink);
-  const sweep = lightBlade(mounts[0].children[0].material);
+  const sweep = lightBlade(mounts);
   const tilt = new T.Group(), pivot = new T.Group();
   scene.add(landscape.backdrop, tilt, key, edge, new T.HemisphereLight(0xffedd5,0xa7bada,.42));
   tilt.add(pivot);
