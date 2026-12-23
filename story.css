@@ -27,6 +27,12 @@
 .night {
   background: linear-gradient(90deg, #09060538, #100c0b22 80%, #12090808), #151211 var(--night-image, none) center / 100% 100% no-repeat;
 }
+.night::after {
+  content: "";
+  position: absolute;
+  inset: 78% 0 0;
+  background: linear-gradient(transparent, #050505);
+}
 .mist {
   top:70%; left:-25%; width:150%; height:30%;
   transform-origin:50% -66.67%;
@@ -126,4 +132,54 @@
   .story-track { margin-top:0 }
   .story { position:relative }
   .mist { animation:none }
+}
+
+footer { background:#050505; color:#c8c4bf }
+.footer-landscape {
+  display:block;
+  position:relative;
+  isolation:isolate;
+  padding:clamp(28px,5vw,9svh) var(--inset) 0;
+  outline-offset:-4px;
+}
+.footer-landscape svg {
+  height:min(29vw,53svh);
+  mask-image:linear-gradient(#000 52%,#000b 74%,transparent 99%);
+}
+/* Reuse the anatomy landscape when the last section approaches. */
+main:has(.story.nearby) + footer { --ridge:url(assets/washi.webp) }
+.footer-landscape::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:var(--ridge,none) bottom center / 100% 147% no-repeat;
+  filter:grayscale(1) contrast(1.35) brightness(.21);
+  mask-image:linear-gradient(transparent 46%,#0005 62%,#000 82%,transparent),
+    radial-gradient(ellipse 32% 9% at 63% 74%,#0008,transparent),
+    radial-gradient(ellipse 25% 7% at 34% 87%,#0009,transparent);
+  pointer-events:none;
+}
+.footer-links {
+  margin-inline:var(--inset);
+  border-top:1px solid #ffffff25;
+  display:flex;
+  align-items:center;
+  gap:clamp(28px,3vw,80px);
+  padding-block:clamp(16px,1.8vw,42px) max(env(safe-area-inset-bottom),clamp(16px,1.8vw,42px));
+  font:570 clamp(18px,1.48vw,30px)/1 Alumni,Arial,sans-serif;
+  letter-spacing:.075em;
+  text-transform:uppercase;
+}
+.footer-links a {
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  transition:color .22s;
+}
+.footer-links a:hover { color:#fff }
+.footer-links a:last-child { margin-left:auto; gap:.55em }
+.footer-links svg { width:.86em; height:.86em }
+@media(max-width:700px) {
+  .footer-landscape svg { height:39vw }
+  .footer-links { gap:3vw; font-size:clamp(16px,4.95vw,20px); letter-spacing:.035em }
 }

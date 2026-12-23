@@ -95,7 +95,6 @@ header {
   color: var(--paper);
   text-shadow: 0 1px 4px #190711bb, 0 2px 12px #10030488;
 }
-footer .brand { filter: drop-shadow(0 1px 8px #280c132f) }
 nav {
   --gap: clamp(36px, 3.6vw, 80px);
   display: flex;

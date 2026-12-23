@@ -221,10 +221,7 @@ html:has(dialog[open]) { overflow: hidden }
   .journey { --run:100svh }
   .notes div:not([hidden]), .overview:not([hidden]) { animation: none }
 }
-footer { display: flex; align-items: center; gap: 3vw; padding: 3vw var(--inset); background: #0e0c0d; font-size: 15px }
-footer .brand { margin-right: auto; width: 24px }
 footer a, .detail { text-decoration: none }
-footer a:hover { text-decoration: underline; text-underline-offset: 4px }
 @media(max-width:850px) {
   .steel-art { left: 33% }
 }
@@ -243,8 +240,6 @@ footer a:hover { text-decoration: underline; text-underline-offset: 4px }
   .parts button:nth-child(3) { top: 0 }
   .notes { min-height: 175px; padding: 0 3vw; margin-top: max(36px,5svh) }
   .overview { font-size: 14px; top: 1.5svh }
-  footer { padding-block: 26px; gap: 2vw; font-size: clamp(11px,3vw,13px) }
-  footer .brand { width: 18px }
 }
 @media(max-width:349px) and (min-height:481px) {
   .parts button:nth-child(3) { top:calc(23px * var(--pins,1)) }

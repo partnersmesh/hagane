@@ -8,9 +8,9 @@
   <link rel="icon" href="assets/h.svg" type="image/svg+xml">
   <link rel="preload" href="assets/katana-small.avif" type="image/avif" as="image" media="(max-width: 700px)" fetchpriority="high">
   <link rel="preload" href="assets/katana.avif" type="image/avif" as="image" media="(min-width: 701px)" fetchpriority="high">
-  <link rel="stylesheet" href="style.css?v=2">
-  <link rel="stylesheet" href="collection.css?v=2">
-  <link rel="stylesheet" href="story.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="collection.css?v=3">
+  <link rel="stylesheet" href="story.css?v=3">
   <script src="main.js?v=2" defer></script>
   <script src="light.js?v=3" defer></script>
   <script src="steel.js?v=2" defer></script>
@@ -233,11 +233,29 @@
   </div>
   </main>
   <footer>
-    <a class="brand" href="#home" aria-label="HAGANE — наверх"><svg viewBox="0 0 32 42" aria-hidden="true"><path fill="currentColor" d="M0 0H14V18H18V0H32V42H18V24H14V42H0Z"/></svg></a>
-    <a href="#black">Сталь</a>
-    <a href="#details">Анатомия катаны</a>
-    <a href="assets/katana-license.txt" rel="license noopener" target="_blank">Лицензия</a>
-    <a href="#home">Наверх</a>
+    <a class="footer-landscape" href="#home" aria-label="HAGANE — на главную">
+      <svg viewBox="0 0 514 210" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="graphite" x2="0" y2="1">
+            <stop stop-color="#4a4948"/>
+            <stop offset=".58" stop-color="#363535"/>
+            <stop offset="1" stop-color="#212121"/>
+          </linearGradient>
+        </defs>
+        <use href="#letters" fill="url(#graphite)"/>
+        <use href="#letters" fill="url(#paper)" opacity=".09"/>
+      </svg>
+    </a>
+    <div class="footer-links">
+      <a href="#black">Сталь</a>
+      <a href="#details">Анатомия катаны</a>
+      <a href="assets/katana-license.txt" rel="license noopener" target="_blank">Лицензия</a>
+      <a href="#home">Наверх
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M10 19V2M3 9l7-7 7 7"/>
+        </svg>
+      </a>
+    </div>
   </footer>
 
   <dialog id="catalog" aria-labelledby="panel-title">
