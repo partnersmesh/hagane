@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#20161a">
+  <title>HAGANE — Японские катаны</title>
+  <link rel="icon" href="assets/h.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/katana.jpg" as="image">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="collection.css">
+  <link rel="stylesheet" href="story.css">
+  <script src="main.js" defer></script>
+  <script src="light.js" defer></script>
+  <script src="steel.js" defer></script>
+  <script src="petals.js" defer></script>
+  <script src="story.js" defer></script>
+</head>
+<body>
+  <main>
+  <a class="balance brand" href="#home" aria-label="HAGANE — главная" data-theme="sakura">
+    <svg viewBox="100 113 1052 1052" aria-hidden="true">
+      <defs>
+        <mask id="brush-ink" maskUnits="userSpaceOnUse" x="100" y="113" width="1052" height="1052">
+          <image href="assets/enso.png" width="1254" height="1254" style="filter:invert(1)"/>
+        </mask>
+        <pattern id="washi-mark" patternUnits="userSpaceOnUse" width="1254" height="1254">
+          <image href="assets/washi.png" width="2500" height="1500" x="-570" y="-130" preserveAspectRatio="xMidYMid slice"/>
+        </pattern>
+      </defs>
+      <circle cx="626" cy="639" r="491"/>
+      <circle class="paper-fibres" cx="626" cy="639" r="491" fill="url(#washi-mark)"/>
+      <rect x="100" y="113" width="1052" height="1052" fill="currentColor" mask="url(#brush-ink)"/>
+    </svg>
+  </a>
+  <section class="hero" id="home" aria-label="Катана HAGANE" data-view="0">
+    <div class="scene">
+      <div class="landscape" aria-hidden="true"></div>
+      <div class="photograph">
+        <img src="assets/katana.jpg" alt="Катана на деревянной подставке в обрамлении цветущей сакуры" fetchpriority="high">
+      </div>
+      <h1 class="wordmark">
+        <span class="sr-only">HAGANE</span>
+        <svg aria-hidden="true" viewBox="0 0 514 210" preserveAspectRatio="none">
+          <defs>
+            <path id="letter-a" fill-rule="evenodd" d="M0 210V0H82V210H44V168H38V210ZM38 36V132H44V36Z"/>
+            <g id="letters">
+              <path d="M0 0H38V96H44V0H82V210H44V132H38V210H0Z"/>
+              <use href="#letter-a" x="87"/>
+              <path d="M256 80H219V36H211V174H219V132H215V96H256V210H215Q174 210 174 169V41Q174 0 215 0H256Z"/>
+              <use href="#letter-a" x="261"/>
+              <path d="M348 210V0H383L397 95H398L396 0H430V210H395L381 115H380L382 210Z"/>
+              <path d="M435 0H514V36H474V96H510V132H474V174H514V210H435Z"/>
+            </g>
+            <pattern id="paper" width="70" height="70" patternUnits="userSpaceOnUse">
+              <image href="assets/grain.svg" width="70" height="70"/>
+            </pattern>
+          </defs>
+          <use href="#letters" fill="#fffaf0"/>
+          <use href="#letters" fill="url(#paper)" opacity=".15"/>
+        </svg>
+      </h1>
+      <!-- The foreground shares the exact size and coordinates of the original photo. -->
+      <svg class="foreground" viewBox="0 0 2688 1512" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <clipPath id="in-front">
+            <path d="M514 962 Q1125 1017 1745 981 L1767 979
+              C1767 962 1773 941 1786 940 Q1806 936 1815 972
+              Q1996 957 2187 936 Q2202 933 2205 952 L2208 986 Q2208 1003 2196 1006
+              Q2004 1028 1819 1040 Q1815 1070 1798 1072 Q1779 1074 1771 1037
+              L1745 1037 L1635 1042 L1640 1153 L1606 1153 L1603 1043
+              Q1344 1054 1078 1045 L1084 1153 L1052 1153 L1048 1044
+              Q805 1034 548 1008 Z"/>
+            <!-- The hanging sakura branch at the top of the lettering. -->
+            <path class="branch" fill-rule="evenodd" d="M1200 70H1650L1620 200L1585 240L1586 270L1595 299
+              Q1588 309 1570 311 Q1588 325 1573 330 Q1582 350 1556 355
+              Q1554 372 1544 368 Q1554 376 1553 386 L1561 385 Q1573 364 1597 383
+              L1600 386 Q1594 408 1575 399 Q1562 395 1561 387
+              L1553 388 Q1549 413 1522 405 Q1500 421 1488 402 L1475 380 L1465 395
+              Q1484 410 1468 435 L1454 455 Q1456 466 1442 466 Q1458 475 1441 479
+              Q1427 480 1424 466 L1420 467 L1422 480 L1401 511 Q1412 511 1404 523
+              Q1396 525 1392 532 Q1363 530 1360 519 Q1354 503 1379 504 L1388 505
+              L1398 495 Q1384 491 1384 476 Q1375 466 1384 458 Q1371 452 1380 445
+              Q1371 441 1381 432 Q1370 422 1389 428 Q1382 408 1414 411 Q1392 405 1411 401
+              L1401 393 L1407 386 Q1363 402 1361 379 Q1362 371 1375 368
+              Q1363 356 1365 351 L1379 349 L1387 343 L1372 324 L1364 326
+              Q1353 381 1322 359 Q1313 354 1322 347 L1319 333 Q1298 326 1295 318
+              Q1282 328 1278 312 L1270 313 Q1264 329 1240 311 Q1234 287 1267 290 L1279 301
+              L1291 290 L1316 292 L1318 282 L1302 284 Q1284 274 1282 257 L1231 247 Z
+              M1355 260 L1379 284 L1383 275 L1394 282 L1399 265 L1370 254 Z
+              M1395 324 L1431 309 L1408 332 L1393 339 L1387 352 L1374 325 Z
+              M1394 343 L1415 347 L1412 365 L1400 362 Z
+              M1450 349 L1451 366 L1468 357 L1473 368 L1486 354 L1472 345 Z
+              M1450 387 L1441 397 L1459 399 L1468 388 Z M1390 507 L1401 496 L1397 511 Z"
+              clip-rule="evenodd"/>
+          </clipPath>
+          <filter id="soft-focus" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="17"/>
+          </filter>
+          <mask id="near-flowers" maskUnits="userSpaceOnUse" x="0" y="0" width="510" height="700">
+            <path fill="white" filter="url(#soft-focus)" d="M-50 0H267L295 112Q535 66 375 283Q347 304 366 347
+              L306 407Q255 477 215 385L129 390Q106 428 199 452L205 483Q85 461 192 558
+              Q111 645 -50 576Z"/>
+          </mask>
+        </defs>
+        <image href="assets/katana.jpg" width="2688" height="1512" clip-path="url(#in-front)"/>
+        <image class="blossoms" href="assets/katana.jpg" width="2688" height="1512" mask="url(#near-flowers)"/>
+      </svg>
+    </div>
+    <div class="petals" aria-hidden="true"></div>
+
+    <header>
+      <nav aria-label="Главное меню">
+        <button data-panel="catalog">Каталог</button>
+        <a href="#about">О бренде</a>
+      </nav>
+    </header>
+  </section>
+
+  <div class="journey" id="black">
+    <div id="details" aria-hidden="true"></div>
+    <div class="exhibit">
+      <div class="plate" aria-hidden="true">
+        <div class="paper"></div>
+        <div class="axis"></div>
+        <svg class="compass" viewBox="-110 -110 220 220" fill="none" stroke="currentColor">
+          <circle r="88"/><circle r="96" stroke-dasharray="1 5"/>
+          <path d="M0 -108V108 M-106 0H106 M-69 -69L69 69M-69 69L69 -69" stroke-dasharray="8 5"/>
+          <path d="M-86 -33A92 92 0 0 1 -34 -86M86 33A92 92 0 0 1 34 86" stroke-width="2"/>
+        </svg>
+        <div class="folio" lang="ja"><span>日本刀</span><b>鋼</b></div>
+        <svg class="study" viewBox="0 0 220 140" aria-hidden="true" fill="none" stroke="currentColor">
+          <defs>
+            <path id="guard-profile" d="M37 33 Q56 34 56 15 Q76 8 96 15 Q97 34 116 33 Q123 68 116 101 Q97 100 96 119 Q76 126 56 119 Q55 100 37 101 Q29 67 37 33Z"/>
+            <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+              <path d="M0 0V4" stroke-width="1.5"/>
+            </pattern>
+          </defs>
+          <g stroke-width=".65">
+            <path d="M6 67H215M76 0V139M162 0V138M20 13L126 121M19 123L125 11" stroke-dasharray="7 3 2 3"/>
+            <circle cx="76" cy="67" r="59"/>
+            <path d="M17 11H208M19 123H206M193 5V130M187 17L199 5M187 129L199 117"/>
+          </g>
+          <g stroke-width="1.45">
+            <use href="#guard-profile"/>
+            <use href="#guard-profile" transform="translate(6 5) scale(.92)"/>
+            <path d="M58 54C43 54 43 80 58 80Q63 80 63 75V59Q63 54 58 54ZM94 54C109 54 109 80 94 80Q89 80 89 75V59Q89 54 94 54Z"/>
+            <path d="M76 38Q68 48 69 92Q77 97 82 92Q82 55 76 38ZM156 12L167 11L169 120L157 123Z" fill="url(#hatch)"/>
+            <path d="M156 13L157 119M164 13L166 122M153 35H172M154 99H172"/>
+          </g>
+        </svg>
+        <div class="macro-title">
+          <svg class="inscription" viewBox="0 0 960 240" preserveAspectRatio="none">
+            <text x="480" y="221" text-anchor="middle" textLength="920" lengthAdjust="spacingAndGlyphs"></text>
+          </svg>
+          <div class="plate-title" lang="ja"></div>
+        </div>
+      </div>
+      <div class="ink" aria-hidden="true"></div>
+      <canvas class="sword" tabindex="0" aria-label="Катана. Потяните для вращения или используйте клавиши со стрелками. Пробел возвращает исходный ракурс."></canvas>
+      <p class="steel-status" role="status" hidden></p>
+      <section class="steel" aria-labelledby="steel-heading">
+        <div class="steel-art" aria-hidden="true"></div>
+        <div class="steel-copy">
+          <p class="edition"><span lang="ja">鋼</span></p>
+          <h2 id="steel-heading">Искусство<br>японской<br>стали</h2>
+        </div>
+      </section>
+
+      <section class="anatomy" aria-labelledby="anatomy-heading" inert>
+        <h2 id="anatomy-heading">Анатомия катаны</h2>
+        <div class="diagram">
+          <div class="detail-art" aria-hidden="true"></div>
+          <div class="parts" role="group" aria-label="Детали катаны">
+            <button aria-pressed="false" aria-controls="tip"><span>Остриё<small lang="ja" aria-hidden="true"></small></span></button>
+            <button aria-pressed="true" aria-controls="blade"><span>Клинок<small lang="ja" aria-hidden="true"></small></span></button>
+            <button aria-pressed="false" aria-controls="guard"><span>Гарда<small lang="ja" aria-hidden="true"></small></span></button>
+            <button aria-pressed="false" aria-controls="grip"><span>Рукоять<small lang="ja" aria-hidden="true"></small></span></button>
+          </div>
+        </div>
+        <div class="notes" aria-live="polite">
+          <div id="tip" hidden><h3>Киссаки</h3><p>У самого острия режущая кромка поднимается навстречу обуху. Так длинная дуга клинка заканчивается коротким изгибом.</p></div>
+          <div id="blade"><h3>Тосин</h3><p>Вдоль клинка проходит грань. Поверните катану и проследите, как свет переходит с одной поверхности стали на другую.</p></div>
+          <div id="guard" hidden><h3>Цуба</h3><p>Фигурная гарда отделяет рукоять от клинка. Поверните её, чтобы рассмотреть золотистых драконов на тёмном фоне.</p></div>
+          <div id="grip" hidden><h3>Цука</h3><p>Чёрная лента обвивает рукоять крест-накрест. Между витками видна светлая основа с зернистой фактурой.</p></div>
+        </div>
+        <button class="overview" hidden>Вся катана</button>
+      </section>
+    </div>
+  </div>
+
+  <div class="story-track">
+    <div id="about" aria-hidden="true"></div>
+    <section class="story" aria-labelledby="story-heading">
+      <canvas class="wash" aria-hidden="true"></canvas>
+      <div class="night" aria-hidden="true">
+        <div class="mist"></div>
+        <div class="petals" aria-hidden="true"></div>
+      </div>
+      <div class="calligraphy" aria-hidden="true">
+        <canvas class="kanji" width="1024" height="1024"></canvas>
+        <svg class="hanko" viewBox="0 0 64 64" fill="currentColor">
+          <filter id="imprint" x="-15%" y="-15%" width="130%" height="130%">
+            <feTurbulence baseFrequency=".31" numOctaves="3" seed="23" result="fibers"/>
+            <feDisplacementMap in="SourceGraphic" in2="fibers" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+          </filter>
+          <g filter="url(#imprint)">
+            <rect x="4" y="4" width="56" height="56" rx="4" fill="none" stroke="currentColor" stroke-width="4"/>
+            <path d="M11 11H29V28H35V11H53V53H35V35H29V53H11Z"/>
+          </g>
+        </svg>
+      </div>
+      <div class="manifesto">
+        <h2 id="story-heading">
+          <span class="sr-only">О бренде HAGANE</span>
+          <svg aria-hidden="true" viewBox="0 0 514 210" preserveAspectRatio="none">
+            <use href="#letters" fill="currentColor"/>
+            <use href="#letters" fill="url(#paper)" opacity=".34"/>
+          </svg>
+        </h2>
+        <div class="translation"><span lang="ja">鋼</span> — Сталь</div>
+        <p class="creed">Красота в изгибе. Сила в стали.<br>Дух Японии в каждой детали.</p>
+        <p class="purpose">Мы создаём катаны для тех, кто видит искусство в оружии.</p>
+        <button data-panel="catalog">Перейти в каталог
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 21 21 3M5 3H21V19"/></svg>
+        </button>
+      </div>
+    </section>
+  </div>
+  </main>
+  <footer>
+    <a class="brand" href="#home" aria-label="HAGANE — наверх"><svg viewBox="0 0 32 42" aria-hidden="true"><path fill="currentColor" d="M0 0H14V18H18V0H32V42H18V24H14V42H0Z"/></svg></a>
+    <a href="#black">Сталь</a>
+    <a href="#details">Анатомия катаны</a>
+    <a href="assets/katana-license.txt" rel="license noopener" target="_blank">Лицензия</a>
+    <a href="#home">Наверх</a>
+  </footer>
+
+  <dialog id="catalog" aria-labelledby="panel-title">
+    <div class="panel-heading">
+      <h2 id="panel-title">Каталог</h2>
+      <button class="circle close" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19"/></svg></button>
+    </div>
+    <section id="product">
+      <button class="product-photo" data-view-index="0" aria-label="Посмотреть катану целиком">
+        <img src="assets/katana.jpg" alt="Катана HAGANE">
+      </button>
+      <h3>Катана HAGANE</h3>
+      <button class="detail" data-view-index="1">Рукоять</button>
+      <button class="detail" data-view-index="2">Клинок</button>
+      <a class="detail" href="#details">Анатомия катаны</a>
+    </section>
+  </dialog>
+
+</body>
+</html>

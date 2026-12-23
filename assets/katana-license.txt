@@ -1,0 +1,11 @@
+Katana by Superior
+https://sketchfab.com/SuperiorOne
+https://sketchfab.com/3d-models/katana-aec45be9d79d4c0885c2ec7fb106fd4b
+Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+
+Adapted from the supplied katana.glb. The web edition leaves out
+the separate scabbard and cord, groups the existing sword geometry
+into three meshes, bakes transforms, and resamples its material maps
+to 2048 px. The viewer adds lighting and animated presentation.
+katana-file.js contains identical web GLB bytes for local file viewing.
