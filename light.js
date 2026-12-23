@@ -134,10 +134,10 @@ async function createSwordRenderer({canvas,model,picture,points}) {
     return bytes;
   }
   const bytes=typeof model==='string' ? decode(model).buffer : model;
-  const png=typeof picture==='string' ? new Blob([decode(picture.slice(picture.indexOf(',')+1))],{type:'image/png'}) : picture;
+  const background=typeof picture==='string' ? new Blob([decode(picture.slice(picture.indexOf(',')+1))],{type:'image/webp'}) : picture;
   const [data,bitmap]=await Promise.all([
     new T.GLTFLoader().parseAsync(bytes,''),
-    createImageBitmap(png,{imageOrientation:'flipY',colorSpaceConversion:'none'})
+    createImageBitmap(background,{imageOrientation:'flipY',colorSpaceConversion:'none'})
   ]);
   const ink=new T.Texture(bitmap);
   ink.flipY=false;

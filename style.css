@@ -116,16 +116,6 @@ nav :is(button,a) {
   align-items: center;
   text-decoration: none;
 }
-nav a::before {
-  content: "";
-  position: absolute;
-  right: calc(100% + var(--gap) / 2);
-  transform: translateX(50%);
-  width: .26em;
-  height: .42em;
-  background: #ffb4c6;
-  clip-path: polygon(50% 0,100% 50%,50% 100%,0 50%);
-}
 nav :is(button,a)::after {
   position: absolute;
   content: "";
@@ -184,7 +174,10 @@ dialog img { height: auto }
   .wordmark { top: 21% }
 }
 @media (max-aspect-ratio: 25/22) {
-  .landscape { background: url(assets/fuji.png) center 30% / cover no-repeat }
+  .landscape {
+    background: url(assets/fuji.webp) center 30% / cover no-repeat;
+    background-image: image-set(url(assets/fuji.avif) type("image/avif"), url(assets/fuji.webp) type("image/webp"));
+  }
   .photograph { mask-image: linear-gradient(transparent, black 44%) }
   .blossoms, .branch { display: none }
 }

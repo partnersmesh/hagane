@@ -6,15 +6,16 @@
   <meta name="theme-color" content="#20161a">
   <title>HAGANE — Японские катаны</title>
   <link rel="icon" href="assets/h.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/katana.jpg" as="image">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="collection.css">
-  <link rel="stylesheet" href="story.css">
-  <script src="main.js" defer></script>
-  <script src="light.js" defer></script>
-  <script src="steel.js" defer></script>
+  <link rel="preload" href="assets/katana-small.avif" type="image/avif" as="image" media="(max-width: 700px)" fetchpriority="high">
+  <link rel="preload" href="assets/katana.avif" type="image/avif" as="image" media="(min-width: 701px)" fetchpriority="high">
+  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="collection.css?v=2">
+  <link rel="stylesheet" href="story.css?v=2">
+  <script src="main.js?v=2" defer></script>
+  <script src="light.js?v=2" defer></script>
+  <script src="steel.js?v=2" defer></script>
   <script src="petals.js" defer></script>
-  <script src="story.js" defer></script>
+  <script src="story.js?v=2" defer></script>
 </head>
 <body>
   <main>
@@ -22,10 +23,10 @@
     <svg viewBox="100 113 1052 1052" aria-hidden="true">
       <defs>
         <mask id="brush-ink" maskUnits="userSpaceOnUse" x="100" y="113" width="1052" height="1052">
-          <image href="assets/enso.png" width="1254" height="1254" style="filter:invert(1)"/>
+          <image href="assets/enso.webp" width="1254" height="1254" style="filter:invert(1)"/>
         </mask>
         <pattern id="washi-mark" patternUnits="userSpaceOnUse" width="1254" height="1254">
-          <image href="assets/washi.png" width="2500" height="1500" x="-570" y="-130" preserveAspectRatio="xMidYMid slice"/>
+          <image href="assets/paper-mark.webp" width="2500" height="1500" x="-570" y="-130" preserveAspectRatio="xMidYMid slice"/>
         </pattern>
       </defs>
       <circle cx="626" cy="639" r="491"/>
@@ -36,9 +37,12 @@
   <section class="hero" id="home" aria-label="Катана HAGANE" data-view="0">
     <div class="scene">
       <div class="landscape" aria-hidden="true"></div>
-      <div class="photograph">
-        <img src="assets/katana.jpg" alt="Катана на деревянной подставке в обрамлении цветущей сакуры" fetchpriority="high">
-      </div>
+      <picture class="photograph">
+        <source media="(max-width: 700px)" type="image/avif" srcset="assets/katana-small.avif">
+        <source type="image/avif" srcset="assets/katana.avif">
+        <source media="(max-width: 700px)" srcset="assets/katana-small.webp">
+        <img src="assets/katana.webp" alt="Катана на деревянной подставке в обрамлении цветущей сакуры" fetchpriority="high">
+      </picture>
       <h1 class="wordmark">
         <span class="sr-only">HAGANE</span>
         <svg aria-hidden="true" viewBox="0 0 514 210" preserveAspectRatio="none">
@@ -103,8 +107,8 @@
               Q111 645 -50 576Z"/>
           </mask>
         </defs>
-        <image href="assets/katana.jpg" width="2688" height="1512" clip-path="url(#in-front)"/>
-        <image class="blossoms" href="assets/katana.jpg" width="2688" height="1512" mask="url(#near-flowers)"/>
+        <image width="2688" height="1512" clip-path="url(#in-front)"/>
+        <image class="blossoms" width="2688" height="1512" mask="url(#near-flowers)"/>
       </svg>
     </div>
     <div class="petals" aria-hidden="true"></div>
@@ -243,7 +247,7 @@
     </div>
     <section id="product">
       <button class="product-photo" data-view-index="0" aria-label="Посмотреть катану целиком">
-        <img src="assets/katana.jpg" alt="Катана HAGANE">
+        <img loading="lazy" alt="Катана HAGANE">
       </button>
       <h3>Катана HAGANE</h3>
       <button class="detail" data-view-index="1">Рукоять</button>

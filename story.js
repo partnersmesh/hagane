@@ -253,9 +253,10 @@
   const preload=new IntersectionObserver(([entry])=>{
     if(!entry.isIntersecting) return;
     nearby=true;
+    panel.classList.add('nearby');
     preload.disconnect();
     if(!reduced.matches && !field) preparePaper();
-  },{rootMargin:'150% 0px'});
+  },{rootMargin:'850px 0px'});
   preload.observe(track);
   new ResizeObserver(()=>{
     if (nearby && !reduced.matches) preparePaper();

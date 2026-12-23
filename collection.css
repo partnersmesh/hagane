@@ -38,7 +38,8 @@ html:has(dialog[open]) { overflow: hidden }
 .exhibit::before { content:""; position:absolute; inset:0; background: url(assets/grain.svg); opacity:.16 }
 .plate,.paper { position:absolute; inset:0; pointer-events:none }
 .plate { opacity:0; color:#413022 }
-.paper { background: url(assets/washi.png) center / 100% 100% no-repeat; filter:saturate(.55); opacity:.76 }
+.paper { background: center / 100% 100% no-repeat; filter:saturate(.55); opacity:.76 }
+.exhibit.nearby .paper { background-image:url(assets/washi.webp) }
 .axis {
   position:absolute; left:5%; right:5%; top:var(--axis);
   height:1px;
@@ -78,7 +79,7 @@ html:has(dialog[open]) { overflow: hidden }
   padding:.38em .22em .18em;
 }
 .ink, .steel, .sword, .anatomy { position: absolute; inset: 0 }
-.ink { background: #090807 url(assets/ink.png) center / cover no-repeat }
+.ink { background: #090807 center / cover no-repeat }
 .sword {
   display:block;
   width: 100%;

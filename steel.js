@@ -92,6 +92,7 @@
     if (animate || progress!==target) requestDraw();
   }
 
+  let skyUrl;
   async function loadAssets() {
     const local=location.protocol==='file:';
     const get=async (path,format)=>{
@@ -99,10 +100,18 @@
       if(!result.ok) throw new Error(path+' '+result.status);
       return result[format]();
     };
+    // The fallback background and WebGL texture share a single download.
+    const backdrop = local
+      ? loadScript('assets/ink-file.js').then(()=>window.inkSource)
+      : get('assets/ink.webp','blob');
     const [,model,picture]=await Promise.all([
       loadScript('assets/three-katana.min.js'),
       local ? loadScript('assets/katana-file.js').then(()=>window.katanaBytes) : get('assets/katana.glb','arrayBuffer'),
-      local ? loadScript('assets/ink-file.js').then(()=>window.inkSource) : get('assets/ink.png','blob')
+      backdrop.then(source=>{
+        skyUrl=local ? source : URL.createObjectURL(source);
+        sky.style.backgroundImage='url("'+skyUrl+'")';
+        return source;
+      })
     ]);
     delete window.inkSource;
     delete window.katanaBytes;
@@ -147,6 +156,9 @@
       if (!exhibit.classList.contains('ready')) {
         exhibit.classList.add('ready');
         sky.hidden=true;
+        sky.style.backgroundImage='';
+        if (skyUrl?.startsWith('blob:')) URL.revokeObjectURL(skyUrl);
+        skyUrl=null;
       }
     }
     function submit(view) {
@@ -411,6 +423,7 @@
   document.addEventListener('visibilitychange',requestDraw);
   new IntersectionObserver(([entry])=>{
     active=entry.intersectionRatio>0;
+    if (active) exhibit.classList.add('nearby');
     scroll();
   },{threshold:[0,.001]}).observe(exhibit);
   function unavailable(error) {
@@ -420,11 +433,21 @@
     status.hidden=false;
     exhibit.classList.add('unavailable');
   }
-  const preload = new IntersectionObserver(([entry])=>{
-    if (!entry.isIntersecting) return;
+  // A fast scroll can start the viewer before load. Otherwise let the hero
+  // finish first, even on a connection that takes seconds to deliver it.
+  let started=false;
+  function startViewer() {
+    if (started) return;
+    started=true;
     preload.disconnect();
-    requestAnimationFrame(()=>setTimeout(()=>loadAssets().then(build).catch(unavailable),0));
-  },{rootMargin:'600px'});
+    loadAssets().then(build).catch(unavailable);
+  }
+  const preload = new IntersectionObserver(([entry])=>{
+    if (entry.isIntersecting) startViewer();
+  },{rootMargin:'0px 0px -1px 0px'});
+  window.addEventListener('load',()=>{
+    if (!navigator.connection?.saveData) setTimeout(startViewer,150);
+  },{once:true});
   const seal = new IntersectionObserver(([entry])=>{
     if (entry.intersectionRatio < .55) return;
     title.classList.add('stamped');

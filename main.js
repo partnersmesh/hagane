@@ -3,6 +3,19 @@ const dialog = document.querySelector('#catalog');
 const photoNames = ['Общий вид', 'Рукоять', 'Клинок'];
 let photo = 0;
 
+// Use the browser's selected image in all layers, including after a resize.
+const heroPhoto = hero.querySelector('.photograph img');
+const overlays = hero.querySelectorAll('.foreground image');
+const catalogPhoto = dialog.querySelector('.product-photo img');
+function syncPhoto() {
+  const src = heroPhoto.currentSrc;
+  if (!src || catalogPhoto.src === src) return;
+  for (const layer of overlays) layer.setAttribute('href', src);
+  catalogPhoto.src = src;
+}
+heroPhoto.addEventListener('load', syncPhoto);
+syncPhoto();
+
 // Read the sticky sections' real scroll distances only when layout changes.
 const balance = document.querySelector('.balance');
 const brushMark = balance.querySelector('svg');
