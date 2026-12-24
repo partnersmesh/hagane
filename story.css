@@ -13,119 +13,90 @@
   isolation:isolate;
   overflow:hidden;
   min-height:max(100svh,370px);
-  display:grid;
-  grid-template-columns: 1fr 1fr;
-  align-items:center;
-  padding: 8svh 8vw;
-  column-gap: 8vw;
-  --accent:#f35943;
-  --paper-ink:#f4ead9;
-  color:var(--paper-ink);
+  color:#f5eee2;
+  --accent:#f2654e;
 }
-.wash, .night, .mist { position:absolute; inset:0; width:100%; height:100% }
-.story.nearby { --night-image: url(assets/night.webp) }
+.story.nearby {
+  --night-image:url(assets/fuji-night.webp);
+}
+.wash, .night { position:absolute; inset:0; width:100%; height:100% }
 .night {
-  background: linear-gradient(90deg, #09060538, #100c0b22 80%, #12090808), #151211 var(--night-image, none) center / 100% 100% no-repeat;
-}
-.night::after {
-  content: "";
-  position: absolute;
-  inset: 78% 0 0;
-  background: linear-gradient(transparent, #050505);
+  opacity:0;
+  background:linear-gradient(transparent 62%,#050505 98%),
+             #050505 var(--night-image, none) center / 100% 100% no-repeat;
 }
 .mist {
-  top:70%; left:-25%; width:150%; height:30%;
-  transform-origin:50% -66.67%;
-  background: #d7cac1 url(assets/grain.svg);
-  opacity:.14;
-  mask-image: radial-gradient(ellipse 31% 43.33% at 32% 46.67%,#000,transparent),
-              radial-gradient(ellipse 32% 26.67% at 65% 86.67%,#000,transparent);
-  animation: drift 16s ease-in-out infinite alternate;
-}
-@keyframes drift { from { transform:translateX(-11%) } to { transform:translate(13%,-16.67%) scale(1.13) } }
-.story .petals { opacity:.55 }
-.story[inert] .mist, html:has(dialog[open]) .mist { animation-play-state:paused }
-.calligraphy { position:relative; justify-self:center; width:min(42vw,77svh,920px); aspect-ratio:1 }
-.kanji { width:100%; height:100%; display:block }
-.hanko {
   position:absolute;
-  right:1%; bottom:-3%;
-  width:12%; height:auto;
-  color:#e6442e;
-  transform:rotate(-7deg);
+  top:25%; left:-12%; width:124%; height:39%;
+  background:radial-gradient(ellipse 42% 18% at 39% 61%,#e0e4eb24,transparent),
+             radial-gradient(ellipse 30% 11% at 73% 49%,#ece7df2b,transparent);
 }
-.manifesto { position:relative; width:min(36vw,66svh,790px); pointer-events:auto }
-.manifesto h2 { width:96%; aspect-ratio:3.75; margin:0 }
-.manifesto .translation {
-  margin-top:min(2.6svh,1.55vw);
-  display:flex;
-  align-items:center;
-  gap:.6em;
-  color:#ed8066;
-  text-transform:uppercase;
-  font:500 clamp(13px,1vw,21px)/1 Arial,sans-serif;
-  letter-spacing:.19em;
+.final-blade {
+  position:absolute;
+  width:min(84vw,158svh);
+  aspect-ratio:64 / 9;
+  top:47%; left:50%;
+  transform:translate(-50%,-50%);
+  filter:drop-shadow(0 1.4vw 1.1vw #000a);
 }
-.translation span { font:600 1.65em/1.1 serif; letter-spacing:0 }
-.manifesto p { margin:0 }
-.manifesto .creed {
-  margin-top:min(5.2svh,3vw);
-  font:400 clamp(20px,min(2.28vw,4.4svh),48px)/1.22 Georgia,"Times New Roman",serif;
-  letter-spacing:-.02em;
+.final-blade img { width:100%; height:auto }
+/* Follow the blade contour without relying on an external file:// mask. */
+.final-blade::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(108deg,transparent 9%,#b4d7ff70 37%,#fff 48%,#fff 49%,#e0ecff66 59%,transparent 91%) -35% 0 / 24% 100% no-repeat;
+  clip-path:polygon(1.4% 25.3%,7.3% 30.6%,15.6% 36.4%,21.1% 39.4%,
+    26.6% 41.7%,37.5% 44.7%,43.8% 45.6%,50.8% 45.3%,58.2% 43.9%,
+    66.4% 41.4%,66.4% 62.5%,58.2% 63.1%,43.8% 63.1%,37.5% 61.9%,
+    26.6% 58.3%,15.6% 51.9%,7.3% 45.8%,4.2% 42.8%,3.3% 40.3%,2.5% 36.4%,1.8% 30.6%);
 }
-.manifesto .purpose {
-  font:400 clamp(15px,min(1.32vw,2.52svh),26px)/1.55 Arial,sans-serif;
-  margin-top:min(2.35svh,1.55vw);
-  max-width:23em;
+.manifesto {
+  position:absolute;
+  top:66%; inset-inline:var(--inset);
+  text-align:center;
+  opacity:0;
+  transform:translateY(14px);
+}
+.manifesto h2 {
+  margin:0;
+  font:400 clamp(31px,min(3.75vw,6.6svh),86px)/1.13 Georgia,"Times New Roman",serif;
+  letter-spacing:-.03em;
   text-wrap:balance;
-  color:#c7beb5;
 }
 .manifesto button {
   display:inline-flex;
   align-items:center;
-  justify-content:space-between;
-  gap:2.4em;
-  min-height:46px;
-  margin-top:min(5svh,3vw);
-  padding:.65em 0;
+  gap:1.75em;
+  margin-top:clamp(16px,4svh,64px);
+  min-height:44px;
+  padding:.55em 0;
   border-bottom:1px solid var(--accent);
+  font:620 clamp(20px,min(1.7vw,3svh),34px)/1 Alumni,Arial,sans-serif;
+  letter-spacing:.075em;
+  text-transform:uppercase;
   transition:color .25s;
-  font-size:clamp(16px,min(1.36vw,2.6svh),28px);
 }
-.manifesto button svg { width:.95em; height:.95em; color:var(--accent); stroke-width:2; transition:transform .28s }
+.manifesto button svg { width:.86em; height:.86em; color:var(--accent); stroke-width:2; transition:transform .28s }
 .manifesto button:hover { color:#ff967d }
 .manifesto button:hover svg { transform:translate(3px,-3px) }
-.story[inert] .manifesto { pointer-events:none }
-@media (max-aspect-ratio: 11/12) {
-  .story {
-    grid-template-columns: 1fr;
-    align-content:center;
-    padding:6svh 7vw;
-    row-gap:min(4.5svh,7vw);
-  }
-  .night {
-    background:linear-gradient(#181412a6,#15110f33), #151211 var(--night-image, none) 23% bottom / auto 140%;
-  }
-  .night::before {
-    content:""; position:absolute; inset:0 0 auto; height:40%;
-    background:var(--night-image, none) top right / auto 160%;
-    mask-image:linear-gradient(black 15%,transparent);
-  }
-  .calligraphy { width:min(68vw,37svh) }
-  .manifesto { justify-self:center; width:min(86vw,58svh); text-align:center }
-  .manifesto h2 { margin:auto; width:min(79%,38svh) }
-  .manifesto .translation { justify-content:center; margin-top:1.75svh; font-size:clamp(11px,1.6svh,17px) }
-  .manifesto .creed { font-size:clamp(18px,min(5.75vw,3.1svh),34px); margin-top:2.7svh }
-  .manifesto .purpose { margin:1.6svh auto 0; font-size:clamp(14px,1.94svh,21px) }
-  .manifesto button { margin-top:2.6svh; font-size:clamp(15px,2svh,22px) }
+.story.revealed .manifesto { opacity:1; transform:none; pointer-events:auto }
+@media (prefers-reduced-motion:no-preference) {
+  .story.revealed .final-blade.loaded::before { animation:glint 1.22s .08s cubic-bezier(.36,.03,.22,1) both }
+  .story.revealed .mist { animation:drift 18s ease-in-out infinite alternate }
+  .story.revealed .manifesto { transition:opacity .64s .42s, transform .7s .42s }
 }
-@media(min-aspect-ratio:11/12) and (max-width:900px) {
-  .story { padding:5svh 5vw; column-gap:5vw }
-  .manifesto { width:43vw }
-  .manifesto h2 { width:84% }
-  .manifesto .creed { font-size:min(3vw,4.7svh) }
-  .manifesto .purpose { font-size:clamp(13px,2.85svh,15px) }
-  .manifesto button { margin-top:2svh; font-size:15px }
+@keyframes glint { from { background-position:-35% 0 } to { background-position:92% 0 } }
+@keyframes drift { from { transform:translateX(-8%) } to { transform:translate(8%,4%) } }
+@media (max-aspect-ratio: 6/5) {
+  .night { background-size:100% 100%,auto 95%; background-position:center,center 10% }
+  .final-blade { width:95vw; top:45% }
+  .manifesto { top:58% }
+  .manifesto h2 { font-size:clamp(29px,8.5vw,5.8svh) }
+}
+@media (max-height:490px) and (orientation:landscape) {
+  .manifesto h2 { font-size:6.5svh }
+  .manifesto button { margin-top:1.8svh; font-size:18px }
 }
 @media(prefers-reduced-motion:reduce) {
   :root { --wash-length:0px }
