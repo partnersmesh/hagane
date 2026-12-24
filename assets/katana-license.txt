@@ -9,4 +9,3 @@ the separate scabbard and cord, groups the existing sword geometry
 into three meshes, bakes transforms, and resamples its material maps
 to 1536 px. The viewer adds lighting and animated presentation.
 katana-file.js contains identical web GLB bytes for local file viewing.
-finale.webp is a side view rendered from the same model.
